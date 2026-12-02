@@ -26,4 +26,4 @@ Open http://localhost:8000 and edit `js/content.js`.
 
 ## Credit
 
-Extracted from the homepage of [feranno.github.io](https://feranno.github.io). three.js is MIT-licensed.
+Extracted from the homepage of [feranno.github.io](https://feranno.github.io). MIT License (see LICENSE); three.js is MIT-licensed too.
