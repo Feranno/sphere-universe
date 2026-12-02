@@ -1,0 +1,116 @@
+/* ================================================================
+   STYLE. Colors are tokens on :root; [data-theme="light"] swaps them.
+   js/theme.js sets --bg per palette.
+   ================================================================ */
+
+:root {
+  --bg: #0b0d17;
+  --text: #e8e8f0;
+  --muted: #8a8ca0;
+  --panel: rgba(11, 13, 23, 0.72);
+  --line: rgba(255, 255, 255, 0.14);
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: Inter, system-ui, sans-serif;
+}
+:root[data-theme="light"] {
+  --text: #161616;
+  --muted: #6b6b6b;
+  --panel: rgba(255, 255, 255, 0.8);
+  --line: rgba(0, 0, 0, 0.12);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.6 var(--sans);
+  overflow: hidden;                /* the 3D scene fills the screen; the panel scrolls itself */
+  transition: background 0.4s;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+a { color: inherit; }
+:focus-visible { outline: 1px solid var(--text); outline-offset: 3px; }
+
+/* ---------- Layers: the 3D canvas sits behind everything ---------- */
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  transition: opacity 0.5s;
+}
+header, nav, main, #palette, .hint { position: fixed; z-index: 1; }
+
+/* ---------- Header, top-left ---------- */
+header { top: 24px; left: 28px; pointer-events: none; }
+header h1 { margin: 0; font: 400 34px/1 var(--serif); letter-spacing: 0.01em; }
+.tagline { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+
+/* ---------- Palette button, top-right ---------- */
+#palette { top: 28px; right: 28px; color: var(--muted); font-size: 13px; }
+#palette:hover { color: var(--text); }
+
+/* ---------- Menu, bottom-left ---------- */
+nav { left: 28px; bottom: 28px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+nav button { color: var(--muted); font-size: 14px; letter-spacing: 0.02em; transition: color 0.2s, transform 0.2s; }
+nav button:hover, nav button:focus-visible, nav button[aria-current="true"] { color: var(--text); transform: translateX(4px); }
+
+.hint { right: 28px; bottom: 28px; margin: 0; color: var(--muted); font-size: 12px; opacity: 0.7; }
+body:has(main:not([hidden])) .hint { display: none; }
+
+/* ---------- Content panel: the right half (the camera puts the sphere on the left) ---------- */
+main {
+  top: 0; right: 0; bottom: 0;
+  width: min(50vw, 640px);
+  padding: 88px 48px 48px;
+  overflow-y: auto;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  animation: slide-in 0.45s ease-out;
+}
+main[hidden] { display: none; }
+main h2 { margin: 18px 0 4px; font: 400 44px/1.1 var(--serif); }
+.blurb { margin: 0 0 24px; color: var(--muted); }
+.back { color: var(--muted); font-size: 13px; }
+.back::before { content: "← "; }
+.back:hover { color: var(--text); }
+@keyframes slide-in { from { transform: translateX(24px); opacity: 0; } }
+
+/* ---------- Optional extras ---------- */
+.layer-note, .still-line {
+  position: fixed; z-index: 1; left: 50%; bottom: 72px; transform: translateX(-50%);
+  margin: 0; max-width: min(90vw, 520px); text-align: center;
+  font: italic 400 20px/1.4 var(--serif); color: var(--text); pointer-events: none;
+}
+.layer-note.in { animation: fade-in 0.6s ease-out; }
+.still-line { opacity: 0; transition: opacity 2s; }
+.still-line.shown { opacity: 0.85; }
+@keyframes fade-in { from { opacity: 0; transform: translate(-50%, 6px); } }
+
+/* ---------- Without WebGL: the menu sits in the middle and still works ---------- */
+body.no-webgl nav { left: 50%; bottom: 50%; transform: translate(-50%, 50%); align-items: center; }
+body.no-webgl .hint { display: none; }
+
+/* ---------- Phones: the panel covers the screen, the spheres dim behind it ---------- */
+@media (max-width: 760px) {
+  header { left: 16px; top: 16px; }
+  header h1 { font-size: 28px; }
+  #palette { right: 16px; top: 20px; }
+  nav { left: 16px; bottom: 16px; }
+  .hint { display: none; }
+  main { width: 100%; padding: 72px 16px 32px; border-left: 0; z-index: 2; }
+  body:has(main:not([hidden])) > canvas { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main, .layer-note.in { animation: none; }
+  .still-line { transition: none; }
+}

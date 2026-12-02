@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  SPHERE UNIVERSE: a personal homepage where each section is a glowing,
+  nested 3D sphere. Click a sphere (or a menu word) to fly into it.
+
+    index.html        page structure (this file)
+    css/style.css     all styling
+    js/content.js     YOUR CONTENT: sections, text, links   ← edit this most
+    js/config.js      tuning knobs for the 3D scene
+    js/theme.js       palettes
+    js/scene.js       the three.js scene and its animation loop
+    js/input.js       pointer: hover, tap, drag-to-spin
+    js/panel.js       menu and content panel
+    js/layers.js      (optional) H peels the shells
+    js/stillness.js   (optional) hold still and it goes quiet
+    js/main.js        starts everything
+
+  Run locally (modules need a server, not file://):
+    python3 -m http.server 8000      then open http://localhost:8000
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal site where each section is a glowing 3D sphere.">
+  <meta name="theme-color" content="#0b0d17">
+  <title>Your Name</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- "three" loads from a CDN, pinned to one version. To serve a trimmed copy
+       from your own site instead, run tools/build-three.sh and point this at
+       ./js/vendor/three.js -->
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+  <header>
+    <h1>Your Name</h1>
+    <p class="tagline">a short line about you</p>
+  </header>
+
+  <button type="button" id="palette" aria-label="Change palette">midnight</button>
+
+  <!-- Menu, bottom-left. Buttons are generated from js/content.js -->
+  <nav aria-label="Sections"></nav>
+
+  <!-- Content panel. Hidden on the home view; filled by openSection() -->
+  <main hidden>
+    <button type="button" class="back">back</button>
+    <h2></h2>
+    <p class="blurb"></p>
+    <div class="prose"></div>
+  </main>
+
+  <p class="hint" aria-hidden="true">drag to spin · click a sphere · press h</p>
+</body>
+</html>
