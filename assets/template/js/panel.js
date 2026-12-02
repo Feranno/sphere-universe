@@ -42,7 +42,9 @@ export function openSection(section) {
     b.setAttribute("aria-current", String(b.dataset.section === section.name));
   }
   history.replaceState(null, "", `?open=${section.name}${location.hash}`);
-  main.querySelector(".back").focus({ preventScroll: true });
+  // Move focus into the panel for keyboard and screen-reader users, without
+  // drawing a focus ring on a mouse click (focusVisible)
+  main.querySelector(".back").focus({ preventScroll: true, focusVisible: false });
 }
 
 export function goHome() {
